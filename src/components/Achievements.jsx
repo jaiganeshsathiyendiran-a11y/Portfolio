@@ -6,10 +6,10 @@ const ACHIEVEMENTS = [
   {
     icon: FiStar,
     color: '#D4AF37',
-    title: 'Academic Excellence',
-    subtitle: '8.7 CGPA in B.Tech AI & Data Science',
-    desc: 'Maintained a strong academic record of 8.7 CGPA throughout the B.Tech program in Artificial Intelligence and Data Science at Sri Venkateswara College Of Engineering.',
-    tag: 'Academic',
+    title: 'Hackathon Enthusiast & Innovation-Driven Developer',
+    subtitle: 'Competitive Programming & Hackathons',
+    desc: 'Actively participated in competitive hackathons, transforming ideas into functional AI solutions.',
+    tag: 'Innovation',
   },
   {
     icon: FiCpu,
@@ -90,20 +90,7 @@ export default function Achievements() {
           })}
         </div>
 
-        {/* Trophy row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.6 }}
-          className="mt-10 p-6 rounded-2xl text-center"
-          style={{ background: 'linear-gradient(135deg, #FFF8E1, #FFFDE7)', border: '2px solid rgba(212,175,55,0.3)' }}
-        >
-          <div className="text-3xl mb-2">🏆</div>
-          <h3 className="text-base font-bold mb-1" style={{ color: '#0F172A' }}>Always Striving Higher</h3>
-          <p className="text-sm" style={{ color: '#475569' }}>
-            Every achievement is a stepping stone toward becoming a world-class Machine Learning Engineer.
-          </p>
-        </motion.div>
+
       </div>
     </section>
   );

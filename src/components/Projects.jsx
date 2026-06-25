@@ -16,6 +16,7 @@ const PROJECTS = [
       'Digital document workflows & integration',
     ],
     tech: ['Python', 'Machine Learning', 'NLP', 'Speech Processing', 'APIs'],
+    image: '/project1.jpg',
     github: '#',
     demo: '#',
   },
@@ -32,6 +33,7 @@ const PROJECTS = [
       'Sustainability-focused impact metrics',
     ],
     tech: ['Python', 'Machine Learning', 'Node.js', 'MongoDB', 'React'],
+    image: '/project2.jpg',
     github: '#',
     demo: '#',
   },
@@ -48,6 +50,7 @@ const PROJECTS = [
       'Faster & smarter marketing workflows',
     ],
     tech: ['Python', 'NLP', 'Generative AI', 'React', 'APIs'],
+    image: '/project3.jpg',
     github: '#',
     demo: '#',
   },
@@ -88,23 +91,19 @@ export default function Projects() {
                 style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}
               >
                 {/* Card header visual */}
-                <div className="h-40 relative overflow-hidden flex items-center justify-center"
-                  style={{ background: project.bgGradient }}>
-                  <div className="absolute inset-0 opacity-[0.04]"
-                    style={{ backgroundImage: 'radial-gradient(circle, #0F172A 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ type: 'spring', stiffness: 300 }}
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg relative z-10"
-                    style={{ background: 'white', border: `2px solid ${project.color}20` }}
-                  >
-                    <PIcon size={28} style={{ color: project.color }} />
-                  </motion.div>
-                  {/* Decorative circles */}
-                  <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full opacity-10"
-                    style={{ background: project.color }} />
-                  <div className="absolute -left-4 -bottom-4 w-16 h-16 rounded-full opacity-10"
-                    style={{ background: project.color }} />
+                <div className="h-48 relative overflow-hidden bg-slate-100 flex items-center justify-center" style={{ background: project.bgGradient }}>
+                  <motion.img 
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.4 }}
+                    src={project.image} 
+                    alt={project.title}
+                    className="absolute inset-0 w-full h-full object-cover z-10"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                  {/* Fallback visual if image fails */}
+                  <PIcon size={48} style={{ color: project.color, opacity: 0.3 }} />
                 </div>
 
                 {/* Content */}

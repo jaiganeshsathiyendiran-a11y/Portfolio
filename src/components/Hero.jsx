@@ -143,15 +143,14 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex flex-nowrap items-center gap-3 mb-10 overflow-x-auto pb-2"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-10"
             >
               <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
                 onClick={() => scrollTo('projects')} className="btn-primary">
                 View Projects <FiArrowRight size={16} />
               </motion.button>
               <motion.a 
-                href="/resume.pdf" 
+                href="/resume (3).pdf" 
                 download="Jai_Ganesh_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -169,11 +168,9 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="flex items-center gap-4"
+              className="flex gap-3"
             >
-              <span className="text-sm" style={{ color: '#94A3B8' }}>Find me on</span>
-              <div className="flex gap-3">
-                {[
+              {[
                   { icon: FiGithub, href: ' https://share.google/c4S9zFcYefDRdjnsd', label: 'GitHub' },
                   { icon: FiLinkedin, href: 'https://www.linkedin.com/in/jai-ganesh0310', label: 'LinkedIn' },
                 ].map(({ icon: Icon, href, label }) => (
@@ -186,7 +183,6 @@ export default function Hero() {
                     <Icon size={18} />
                   </motion.a>
                 ))}
-              </div>
             </motion.div>
           </div>
 

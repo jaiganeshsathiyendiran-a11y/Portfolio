@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { FiMapPin, FiBook, FiAward, FiCode } from 'react-icons/fi';
+import { FiBook, FiAward, FiCode } from 'react-icons/fi';
 
 function Counter({ target, suffix = '', decimals = 0 }) {
   const [count, setCount] = useState(0);
@@ -34,15 +34,6 @@ const STATS = [
   { icon: FiCode, label: 'Major Projects', value: 3, suffix: '+', decimals: 0, color: '#2563EB' },
   { icon: FiAward, label: 'Achievements', value: 3, suffix: '+', decimals: 0, color: '#D4AF37' },
   { icon: FiBook, label: 'CGPA', value: 8.7, suffix: '', decimals: 1, color: '#B22222' },
-];
-
-const INFO = [
-  { label: 'Name', value: 'Jai Ganesh S' },
-  { label: 'Role', value: 'ML Developer & AI Enthusiast' },
-  { label: 'College', value: 'Sri Venkateswara College Of Engineering' },
-  { label: 'Year', value: 'Third Year B.Tech' },
-  { label: 'Branch', value: 'Artificial Intelligence & Data Science' },
-  { label: 'CGPA', value: '8.7' },
 ];
 
 export default function About() {
@@ -81,43 +72,31 @@ export default function About() {
                 applications and leveraging modern technologies to create impactful and scalable
                 real-world solutions.
               </p>
-              <p className="text-base leading-relaxed" style={{ color: '#475569' }}>
-                Currently pursuing B.Tech in AI & Data Science at Sri Venkateswara College Of Engineering,
-                where I maintain a CGPA of 8.7 while actively building intelligent systems and
-                participating in hackathons to sharpen my skills.
-              </p>
             </div>
 
-            {/* Info Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {INFO.map(({ label, value }, i) => (
+            {/* What I do (moved to left) */}
+            <div className="space-y-3">
+              {[
+                { title: 'Machine Learning & AI', desc: 'Building intelligent models that learn and adapt', color: '#2563EB' },
+                { title: 'Data Science & Analysis', desc: 'Extracting insights from complex datasets', color: '#B22222' },
+              ].map(({ title, desc, color }, i) => (
                 <motion.div
-                  key={label}
+                  key={title}
                   initial={{ opacity: 0, y: 10 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.3 + i * 0.08 }}
-                  className="flex gap-2 p-3 rounded-xl"
+                  transition={{ delay: 0.4 + i * 0.1 }}
+                  className="flex gap-3 items-start p-3 rounded-xl"
                   style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}
                 >
-                  <span className="text-xs font-semibold mt-0.5 shrink-0" style={{ color: '#D4AF37' }}>{label}:</span>
-                  <span className="text-xs font-medium leading-snug" style={{ color: '#0F172A' }}>{value}</span>
+                  <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: color }} />
+                  <div>
+                    <div className="text-sm font-semibold" style={{ color: '#0F172A' }}>{title}</div>
+                    <div className="text-xs mt-0.5" style={{ color: '#475569' }}>{desc}</div>
+                  </div>
                 </motion.div>
               ))}
             </div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ delay: 0.8 }}
-              className="flex items-center gap-2 mt-5 text-sm"
-              style={{ color: '#475569' }}
-            >
-              <FiMapPin size={14} style={{ color: '#D4AF37' }} />
-              <span>Tamil Nadu, India</span>
-            </motion.div>
-          </motion.div>
-
-          {/* Right: Stats */}
+          </motion.div>          {/* Right: Stats */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -170,28 +149,6 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* What I do */}
-            <div className="space-y-3">
-              {[
-                { title: 'Machine Learning & AI', desc: 'Building intelligent models that learn and adapt', color: '#2563EB' },
-                { title: 'Data Science & Analysis', desc: 'Extracting insights from complex datasets', color: '#B22222' },
-              ].map(({ title, desc, color }, i) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.8 + i * 0.1 }}
-                  className="flex gap-3 items-start p-3 rounded-xl"
-                  style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}
-                >
-                  <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: color }} />
-                  <div>
-                    <div className="text-sm font-semibold" style={{ color: '#0F172A' }}>{title}</div>
-                    <div className="text-xs mt-0.5" style={{ color: '#475569' }}>{desc}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
         </div>
       </div>

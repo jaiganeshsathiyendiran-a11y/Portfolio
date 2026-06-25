@@ -58,16 +58,7 @@ const CATEGORIES = [
       { name: 'VS Code', icon: FiTool, color: '#007ACC' },
     ]
   },
-  {
-    label: 'Core Concepts',
-    icon: FiCpu,
-    color: '#B22222',
-    skills: [
-      { name: 'DSA', icon: FiCode, color: '#D4AF37' },
-      { name: 'OOPS', icon: FiCpu, color: '#2563EB' },
-      { name: 'DBMS', icon: FiDatabase, color: '#B22222' },
-    ]
-  },
+
 ];
 
 export default function Skills() {
@@ -137,31 +128,7 @@ export default function Skills() {
           })}
         </div>
 
-        {/* AI/ML specialization banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.8 }}
-          className="mt-10 p-6 rounded-2xl text-center relative overflow-hidden"
-          style={{ background: 'linear-gradient(135deg, #0F172A, #1E293B)', border: '1px solid rgba(212,175,55,0.3)' }}
-        >
-          <div className="absolute inset-0 opacity-5"
-            style={{ backgroundImage: 'radial-gradient(circle, #D4AF37 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-          <div className="relative">
-            <h3 className="text-lg font-bold text-white mb-2">AI & ML Specialization</h3>
-            <p className="text-sm text-slate-300 mb-4 max-w-lg mx-auto">
-              Core expertise includes Scikit-learn, NLP, Speech Processing, Model Training, Data Analysis, and building end-to-end ML pipelines.
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {['Scikit-learn','NLP','Speech AI','Pandas','NumPy','ML Pipelines','Data Analysis','Model Evaluation'].map(tag => (
-                <span key={tag} className="text-xs font-semibold px-3 py-1 rounded-full"
-                  style={{ background: 'rgba(212,175,55,0.15)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.3)' }}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+
       </div>
     </section>
   );
