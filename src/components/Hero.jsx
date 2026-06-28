@@ -150,7 +150,7 @@ export default function Hero() {
                 View Projects <FiArrowRight size={16} />
               </motion.button>
               <motion.a 
-                href="/resume (3).pdf" 
+                href="/resume (2).pdf" 
                 download="Jai_Ganesh_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
